@@ -77,16 +77,20 @@ export default function CVPage() {
                   <span className="text-gray-900">{profile.lastName}</span>
                 </h1>
                 <p className="text-[10px] sm:text-[11px] print:text-[11px] font-mono text-gray-500 uppercase tracking-[0.06em] mb-3 sm:whitespace-nowrap print:whitespace-nowrap">
-                  {profile.role} · {profile.city}, {profile.country}
+                  {profile.role}
+                  <span className="hidden sm:inline print:inline"> · </span>
+                  <span className="block sm:inline print:inline">
+                    {profile.city}, {profile.country}
+                  </span>
                 </p>
-                <div className="flex flex-wrap items-center gap-x-3 print:gap-x-2 gap-y-1 text-[10px] sm:text-[11px] print:text-[10px] font-mono text-gray-500">
+                <div className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center print:flex-row print:flex-wrap print:items-center gap-x-3 print:gap-x-2 sm:gap-y-1 print:gap-y-1 text-[10px] sm:text-[11px] print:text-[10px] font-mono text-gray-500">
                   <a
                     href={`mailto:${EMAIL}`}
                     className="inline-flex min-h-6 items-center sm:min-h-0 print:min-h-0 hover:text-amber-500 transition-colors print:no-underline"
                   >
                     {EMAIL}
                   </a>
-                  <span className="text-amber-300">·</span>
+                  <span className="hidden sm:inline print:inline text-amber-300">·</span>
                   <a
                     href={LINKEDIN_URL}
                     target="_blank"
@@ -95,7 +99,7 @@ export default function CVPage() {
                   >
                     {linkedinHandle}
                   </a>
-                  <span className="text-amber-300">·</span>
+                  <span className="hidden sm:inline print:inline text-amber-300">·</span>
                   <a
                     href={GITHUB_URL}
                     target="_blank"

@@ -47,6 +47,7 @@ export default function CVPage() {
       <style>{`
         @page { size: A4; margin: 16mm 20mm; }
         @media print {
+          html { color-scheme: light !important; }
           html, body { background: white !important; }
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }

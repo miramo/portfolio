@@ -50,4 +50,20 @@ test.describe("Printed CV", () => {
       expect(pageCount(pdf)).toBe(1);
     });
   });
+
+  test.describe("Given a visitor who browses the site in the dark theme", () => {
+    test("prints the CV in the light colour scheme, so the page margins stay white", async ({
+      page,
+    }) => {
+      await page.addInitScript(() => window.localStorage.setItem("theme", "dark"));
+      await page.goto("/cv");
+      await page.emulateMedia({ media: "print" });
+
+      const colorScheme = await page.evaluate(
+        () => getComputedStyle(document.documentElement).colorScheme
+      );
+
+      expect(colorScheme).toBe("light");
+    });
+  });
 });

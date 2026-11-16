@@ -25,6 +25,19 @@ test.describe("Printed CV", () => {
 
       expect(fromPhone).toEqual(fromDesktop);
     });
+
+    test("gets the avatar the sheet prints, though the screen hides it", async ({ page }) => {
+      await page.setViewportSize({ width: 393, height: 900 });
+      await page.goto("/cv", { waitUntil: "load" });
+
+      const loaded = await page
+        .locator('img[src*="avatar"]')
+        .evaluateAll((images) =>
+          images.map((image) => (image as HTMLImageElement).naturalWidth > 0)
+        );
+
+      expect(loaded).toEqual([true, true]);
+    });
   });
 
   test.describe("Given a visitor who prints the CV on A4 paper", () => {

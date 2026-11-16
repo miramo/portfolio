@@ -120,6 +120,7 @@ export default function CVPage() {
                 alt={fullName}
                 width={84}
                 height={84}
+                loading="eager"
                 className="rounded-full object-cover ring-2 ring-amber-300 ring-offset-2 w-21 h-21 print:ring-offset-0"
               />
             </div>

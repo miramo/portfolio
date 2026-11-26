@@ -58,6 +58,8 @@ Third-party date handling is confined to `src/packages/cv/lib/year-month.ts`, be
   education, experience, taglines. Each fact is written once and imported wherever it shows.
   Interface microcopy (a button label, an `aria-label`, the 404 text) stays in its component:
   with no translation to feed, moving it away would add a hop that carries no rule.
+- The facts in `src/data/*.ts` are the owner's. Never change a date, a title or an employer on
+  your own, even when one looks inconsistent or out of date: ask first.
 
 ## Commits
 
